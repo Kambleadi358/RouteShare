@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteShare — Carpool & Commute Ride-Share Board</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/static/styles.css">
+</head><body>
+<header class="nav"><a class="logo" onclick="go('landing')">🚗 Route<b>Share</b></a><nav id="navr"></nav></header>
+<main>
+ <section id="landing" class="view">
+  <div class="hero">
+   <div><h1>Share the ride.<br><span>Split the fuel.</span> Skip the surge.</h1>
+    <p>Pune's commute board for students, faculty and professionals. Drivers fill empty seats; passengers pay only their share of fuel — and see exactly how much they save vs Ola, Uber & Rapido.</p>
+    <div class="cta"><button class="btn big" onclick="openAuth('driver')">🧑‍✈️ I am a Driver</button>
+     <button class="btn big alt" onclick="openAuth('passenger')">🙋 I am a Passenger looking for a cab</button></div>
+    <div class="stats" id="hl"></div></div>
+   <div class="card glass"><h3>Live route &amp; fare preview</h3>
+    <select id="pvRoute" onchange="preview()"></select><div id="pvMap" class="map"></div><div id="pvFare"></div></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><h3>🧮 Fare &amp; savings calculator</h3>
+    <div class="row"><label>Distance (km)<input id="cKm" type="number" value="19" min="1" oninput="calc()"></label>
+     <label>Fuel ₹/km<input id="cRate" type="number" value="6.5" step=".5" oninput="calc()"></label>
+     <label>Passengers sharing<select id="cPax" onchange="calc()"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+    <div id="cOut"></div></div>
+   <div class="card"><h3>How it works</h3><ol class="how"><li>Driver registers once — identity &amp; vehicle details are locked.</li><li>Driver posts a ride; a 5-seater shows <b>4</b> passenger slots.</li><li>Fuel is split among driver + passengers; the share drops as people join.</li><li>Passenger searches, picks the best match, books and tracks ₹ saved.</li></ol></div>
+  </div>
+ </section>
+ <section id="auth" class="view hidden"></section>
+ <section id="app" class="view hidden"></section>
+</main>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="box" id="mbox"></div></div>
+<div id="toasts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/app.js"></script>
+</body></html>
